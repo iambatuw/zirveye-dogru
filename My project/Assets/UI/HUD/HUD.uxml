@@ -1,0 +1,150 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:zd="ZirveyeDogru.UI">
+    <ui:Style src="HUD.uss" />
+
+    <ui:VisualElement name="hud-root" class="hud-root" style="display: none;" picking-mode="Ignore">
+        <!-- Top Bar: Compact Motorsport Race Telemetry + Pause Chip -->
+        <ui:VisualElement class="hud-top-row" picking-mode="Ignore">
+            <ui:VisualElement class="hud-top-spacer" picking-mode="Ignore" />
+
+            <ui:VisualElement name="hud-top-strip" class="hud-top-strip" picking-mode="Ignore">
+                <ui:VisualElement class="hud-progress-wrap" picking-mode="Ignore">
+                    <ui:VisualElement class="hud-progress-track" picking-mode="Ignore">
+                        <ui:VisualElement name="hud-progress-fill" class="hud-progress-fill" picking-mode="Ignore">
+                            <ui:VisualElement class="hud-progress-head" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="hud-progress-ticks" class="hud-progress-ticks" picking-mode="Ignore" />
+                        <ui:VisualElement class="hud-progress-endcap" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hud-icon hud-icon-summit" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="hud-strip-divider" picking-mode="Ignore" />
+
+                <ui:VisualElement class="hud-checkpoint-group" picking-mode="Ignore">
+                    <ui:VisualElement class="hud-icon hud-icon-checkpoint" picking-mode="Ignore" />
+                    <ui:Label name="hud-checkpoint-text" class="hud-stat-value" text="0 / 6" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="hud-strip-divider" picking-mode="Ignore" />
+
+                <ui:VisualElement class="hud-metric-block" picking-mode="Ignore">
+                    <ui:Label class="hud-metric-label" text="KALAN" picking-mode="Ignore" />
+                    <ui:Label name="hud-remaining-text" class="hud-metric-value" text="0.0 km" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="hud-strip-divider" picking-mode="Ignore" />
+
+                <ui:VisualElement class="hud-metric-block" picking-mode="Ignore">
+                    <ui:Label class="hud-metric-label" text="RAKIM" picking-mode="Ignore" />
+                    <ui:Label name="hud-altitude-text" class="hud-metric-value" text="0 m" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="hud-strip-divider" picking-mode="Ignore" />
+
+                <ui:Label name="hud-timer-text" class="hud-timer-value" text="00:00.0" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="hud-top-right-slot" picking-mode="Ignore">
+                <ui:Button name="btn-pause" class="hud-pause-btn" focusable="true" tooltip="Duraklat (ESC)">
+                    <ui:VisualElement class="hud-icon hud-icon-pause" picking-mode="Ignore" />
+                    <ui:Label class="hud-pause-label" text="ESC · DURAKLAT" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Upper-Center Overlay Stack: Curve Hazard Banner & Checkpoint Toast -->
+        <ui:VisualElement class="hud-banner-stack" picking-mode="Ignore">
+            <ui:VisualElement name="hud-curve-warning" class="hud-curve-warning hud-hidden" picking-mode="Ignore">
+                <ui:VisualElement class="hud-icon hud-icon-curve" picking-mode="Ignore" />
+                <ui:Label name="hud-curve-warning-text" class="hud-curve-warning-text" text="SAĞ KESKİN VİRAJ" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="hud-toast" class="hud-toast hud-toast--hidden" picking-mode="Ignore">
+                <ui:VisualElement name="hud-toast-icon" class="hud-icon hud-icon-toast" picking-mode="Ignore" />
+                <ui:VisualElement class="hud-toast-copy" picking-mode="Ignore">
+                    <ui:Label name="hud-toast-title" class="hud-toast-title" text="KONTROL NOKTASI 1 / 6" picking-mode="Ignore" />
+                    <ui:Label name="hud-toast-subtitle" class="hud-toast-subtitle" text="Şehir Çıkışı" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Flexible Empty Playfield -->
+        <ui:VisualElement class="hud-playfield-gap" picking-mode="Ignore" />
+
+        <!-- Bottom Corners: Minimap (Left) & Hero Telemetry (Right) -->
+        <ui:VisualElement class="hud-bottom-row" picking-mode="Ignore">
+            <ui:VisualElement class="hud-minimap-cluster" picking-mode="Ignore">
+                <ui:VisualElement name="hud-slip-warning" class="hud-slip-warning hud-hidden" picking-mode="Ignore">
+                    <ui:VisualElement class="hud-icon hud-icon-snowflake" picking-mode="Ignore" />
+                    <ui:Label class="hud-slip-label" text="KAYGAN YOL" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="hud-minimap-frame" picking-mode="Ignore">
+                    <ui:Label class="hud-compass-n" text="K" picking-mode="Ignore" />
+                    <zd:MinimapElement name="hud-minimap" class="hud-minimap" picking-mode="Ignore" />
+                    <ui:VisualElement class="hud-minimap-footer" picking-mode="Ignore">
+                        <ui:Label name="hud-zone-label" class="hud-zone-label" text="Otoban" picking-mode="Ignore" />
+                        <ui:Label name="hud-weather-label" class="hud-weather-label" text="Açık" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="hud-telemetry-cluster" picking-mode="Ignore">
+                <ui:VisualElement name="hud-status-row" class="hud-status-row" picking-mode="Ignore">
+                    <ui:VisualElement name="hud-headlight-badge" class="hud-headlight-badge hud-hidden" picking-mode="Ignore">
+                        <ui:VisualElement class="hud-icon hud-icon-headlight" picking-mode="Ignore" />
+                        <ui:Label class="hud-headlight-label" text="FAR" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="hud-speed-panel" picking-mode="Ignore">
+                    <ui:VisualElement class="hud-speed-row" picking-mode="Ignore">
+                        <ui:Label name="hud-speed-value" class="hud-speed-value" text="0" picking-mode="Ignore" />
+                        <ui:VisualElement class="hud-speed-divider" picking-mode="Ignore" />
+                        <ui:VisualElement class="hud-speed-side" picking-mode="Ignore">
+                            <ui:Label name="hud-gear-badge" class="hud-gear-badge" text="D1" picking-mode="Ignore" />
+                            <ui:Label class="hud-speed-unit" text="km/s" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="hud-rpm-track" picking-mode="Ignore">
+                        <ui:VisualElement class="hud-rpm-bg-bands" picking-mode="Ignore">
+                            <ui:VisualElement class="hud-rpm-bg-green" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-bg-amber" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-redline-zone" picking-mode="Ignore" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="hud-rpm-fill" class="hud-rpm-fill" picking-mode="Ignore">
+                            <ui:VisualElement class="hud-rpm-fill-spectrum" picking-mode="Ignore">
+                                <ui:VisualElement class="hud-rpm-band-green" picking-mode="Ignore" />
+                                <ui:VisualElement class="hud-rpm-band-amber" picking-mode="Ignore" />
+                                <ui:VisualElement class="hud-rpm-band-red" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="hud-rpm-segments" picking-mode="Ignore">
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg" picking-mode="Ignore" />
+                            <ui:VisualElement class="hud-rpm-seg-end" picking-mode="Ignore" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="hud-rpm-redline-glow" class="hud-rpm-redline-glow hud-hidden" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e85fc27e42c84424eb8478bc98fd4bdf, type: 3}
+  m_Name: Vehicle_VektorRS
+  m_EditorClassIdentifier: Assembly-CSharp::ZirveyeDogru.Vehicle.VehicleConfig
+  vehicleId: vektor_rs
+  displayName: Vektor RS
+  drivetrainLabel: RWD
+  aeroVariant: vektor
+  summary: "Y\xFCksek son h\u0131z ve geni\u015F arka kanatla sert aerodinamik bask\u0131."
+  massKg: 1290
+  peakTorqueNm: 740
+  maxRpm: 8800
+  idleRpm: 950
+  topSpeedKmh: 308
+  gearRatios:
+  - 3.35
+  - 2.25
+  - 1.62
+  - 1.24
+  - 0.98
+  - 0.8
+  finalDrive: 3.55
+  frontDriveBias: 0
+  baseLateralGrip: 1.26
+  snowGripRetention: 0.39
+  maxSteerAngle: 31
+  downforceCoefficient: 1.48
+  suspensionSpring: 42000
+  suspensionDamper: 5600
+  brakeTorque: 4200
+  defaultPaintColor: {r: 0.878, g: 0.604, b: 0.102, a: 1}
+  torqueCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.58
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.2
+      value: 0.8
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.42
+      value: 0.96
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.84
+      value: 0.92
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0.82
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

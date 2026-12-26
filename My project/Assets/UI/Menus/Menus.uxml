@@ -1,0 +1,426 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Menus.uss" />
+
+    <ui:VisualElement name="menus-root" class="menus-root" picking-mode="Ignore">
+
+        <!-- 1. Main Menu: Translucent left dock blade (~26% width at 1920x1080), live 3D highway vista on the right 74% -->
+        <ui:VisualElement name="screen-main-menu" class="menu-screen menu-screen--left" picking-mode="Ignore">
+            <ui:VisualElement class="main-dock">
+                <ui:VisualElement class="dock-spacer" picking-mode="Ignore" />
+
+                <ui:VisualElement class="apex-stripe-bar" picking-mode="Ignore">
+                    <ui:VisualElement class="apex-stripe apex-stripe--accent" picking-mode="Ignore" />
+                    <ui:VisualElement class="apex-stripe apex-stripe--light" picking-mode="Ignore" />
+                    <ui:VisualElement class="apex-stripe apex-stripe--accent" picking-mode="Ignore" />
+                    <ui:VisualElement class="apex-stripe apex-stripe--light" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:Label class="main-title" text="ZİRVE" />
+                <ui:Label class="main-subtitle" text="Zirveye Doğru" />
+                <ui:Label class="main-lead" text="Şehir otobanından karlı dağ zirvesine tırmanış." />
+
+                <ui:VisualElement class="main-actions">
+                    <ui:Button name="btn-main-start" class="btn btn--primary btn--hero" text="Sürüşe Başla" focusable="true" />
+                    <ui:Button name="btn-main-vehicles" class="btn btn--secondary btn--menu" text="Araç Seç" focusable="true" />
+                    <ui:Button name="btn-main-settings" class="btn btn--secondary btn--menu" text="Ayarlar" focusable="true" />
+                    <ui:Button name="btn-main-quit" class="btn btn--danger-outline main-quit-btn" text="Çıkış" focusable="true" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="dock-spacer" picking-mode="Ignore" />
+
+                <ui:VisualElement class="main-hints" picking-mode="Ignore">
+                    <ui:VisualElement class="hint-row" picking-mode="Ignore">
+                        <ui:VisualElement class="hint-item" picking-mode="Ignore">
+                            <ui:Label class="hint-key" text="W/A/S/D" picking-mode="Ignore" />
+                            <ui:Label class="hint-label" text="Sürüş" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="hint-item" picking-mode="Ignore">
+                            <ui:Label class="hint-key" text="C" picking-mode="Ignore" />
+                            <ui:Label class="hint-label" text="Kamera" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hint-row hint-row--last" picking-mode="Ignore">
+                        <ui:VisualElement class="hint-item" picking-mode="Ignore">
+                            <ui:Label class="hint-key" text="L" picking-mode="Ignore" />
+                            <ui:Label class="hint-label" text="Far" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="hint-item" picking-mode="Ignore">
+                            <ui:Label class="hint-key" text="ESC" picking-mode="Ignore" />
+                            <ui:Label class="hint-label" text="Menü" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 2. Vehicle Select: Roomy 520px left dock + open center-right showroom view -->
+        <ui:VisualElement name="screen-vehicle-select" class="menu-screen menu-screen--left menu-hidden" picking-mode="Ignore">
+            <ui:VisualElement class="garage-dock">
+                <ui:VisualElement class="garage-header">
+                    <ui:Label class="panel-title" text="ARAÇ SEÇİMİ" />
+                    <ui:Label class="panel-subtitle" text="Model ve boya seçimin podyumda anında güncellenir." />
+                </ui:VisualElement>
+
+                <ui:ScrollView name="garage-scroll" class="garage-scroll" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden">
+                    <ui:Label class="section-label" text="MODELLER" />
+                    <ui:VisualElement name="vehicle-list" class="vehicle-list" />
+
+                    <ui:VisualElement class="section-divider" />
+
+                    <ui:Label class="section-label" text="TEKNİK VERİLER" />
+                    <ui:VisualElement class="spec-table">
+                        <ui:VisualElement class="spec-row">
+                            <ui:Label class="spec-name" text="Kütle" />
+                            <ui:VisualElement class="stat-bar-track" picking-mode="Ignore">
+                                <ui:VisualElement name="spec-mass-fill" class="stat-bar-fill stat-bar-fill--neutral stat-bar-fill--mass-default" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label name="spec-mass" class="spec-value" text="1380 kg" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="spec-row">
+                            <ui:Label class="spec-name" text="Tepe Tork" />
+                            <ui:VisualElement class="stat-bar-track" picking-mode="Ignore">
+                                <ui:VisualElement name="spec-torque-fill" class="stat-bar-fill stat-bar-fill--accent stat-bar-fill--torque-default" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label name="spec-torque" class="spec-value" text="620 Nm" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="spec-row">
+                            <ui:Label class="spec-name" text="Azami Devir" />
+                            <ui:VisualElement class="stat-bar-track" picking-mode="Ignore">
+                                <ui:VisualElement name="spec-rpm-fill" class="stat-bar-fill stat-bar-fill--neutral stat-bar-fill--rpm-default" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label name="spec-rpm" class="spec-value" text="8200 dev/dk" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="spec-row">
+                            <ui:Label class="spec-name" text="Azami Hız" />
+                            <ui:VisualElement class="stat-bar-track" picking-mode="Ignore">
+                                <ui:VisualElement name="spec-topspeed-fill" class="stat-bar-fill stat-bar-fill--accent stat-bar-fill--topspeed-default" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label name="spec-topspeed" class="spec-value" text="278 km/s" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="spec-row">
+                            <ui:Label class="spec-name" text="Kar Tutuşu" />
+                            <ui:VisualElement class="stat-bar-track" picking-mode="Ignore">
+                                <ui:VisualElement name="spec-grip-fill" class="stat-bar-fill stat-bar-fill--grip stat-bar-fill--grip-default" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label name="spec-grip" class="spec-value" text="%44" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="spec-row spec-row--last">
+                            <ui:Label class="spec-name" text="Tahrik" />
+                            <ui:Label name="spec-drivetrain" class="spec-drivetrain-tag" text="RWD" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="section-divider" />
+
+                    <ui:Label class="section-label" text="BOYA RENGİ" />
+                    <ui:VisualElement name="paint-grid" class="paint-grid" />
+                </ui:ScrollView>
+
+                <ui:VisualElement class="garage-footer">
+                    <ui:Button name="btn-vehicle-back" class="btn btn--secondary garage-back-btn" text="Geri" focusable="true" />
+                    <ui:Button name="btn-vehicle-drive" class="btn btn--primary garage-drive-btn" text="Bu Araçla Sür" focusable="true" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 3. Settings: Spacious centered panel over dark scrim -->
+        <ui:VisualElement name="screen-settings" class="menu-screen menu-screen--center menu-scrim menu-hidden">
+            <ui:VisualElement class="settings-panel">
+                <ui:VisualElement class="settings-header">
+                    <ui:VisualElement class="settings-title-group">
+                        <ui:Label class="panel-title panel-title--lg" text="AYARLAR" />
+                        <ui:Label class="panel-subtitle" text="Değişiklikler anında uygulanır ve kaydedilir." />
+                    </ui:VisualElement>
+                    <ui:Button name="btn-settings-close" class="btn btn--secondary btn--compact" text="Kapat (ESC)" focusable="true" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="settings-tabs">
+                    <ui:Button name="tab-graphics" class="tab-btn tab-btn--active" focusable="true">
+                        <ui:VisualElement class="menu-icon menu-icon-graphics" picking-mode="Ignore" />
+                        <ui:Label class="tab-btn-label" text="Grafik" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="tab-audio" class="tab-btn" focusable="true">
+                        <ui:VisualElement class="menu-icon menu-icon-audio" picking-mode="Ignore" />
+                        <ui:Label class="tab-btn-label" text="Ses" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="tab-controls" class="tab-btn" focusable="true">
+                        <ui:VisualElement class="menu-icon menu-icon-controls" picking-mode="Ignore" />
+                        <ui:Label class="tab-btn-label" text="Kontrol" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+
+                <ui:ScrollView name="settings-scroll" class="settings-body" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden">
+                    <!-- Graphics Tab -->
+                    <ui:VisualElement name="pane-graphics" class="settings-pane">
+                        <ui:VisualElement class="setting-row">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Kalite Seviyesi" />
+                                <ui:Label class="setting-desc" text="Gölge, doku ve render kalitesini belirler." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="segmented-group">
+                                <ui:Button name="btn-quality-low" class="seg-btn" text="Düşük" focusable="true" />
+                                <ui:Button name="btn-quality-med" class="seg-btn" text="Orta" focusable="true" />
+                                <ui:Button name="btn-quality-high" class="seg-btn" text="Yüksek" focusable="true" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="setting-row">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Kare Hızı Limiti" />
+                                <ui:Label class="setting-desc" text="Hedeflenen azami saniyelik kare sayısı (FPS)." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="segmented-group segmented-group--fps">
+                                <ui:Button name="btn-fps-30" class="seg-btn seg-btn--fps" text="30" focusable="true" />
+                                <ui:Button name="btn-fps-60" class="seg-btn seg-btn--fps seg-btn--active" text="60" focusable="true" />
+                                <ui:Button name="btn-fps-120" class="seg-btn seg-btn--fps" text="120" focusable="true" />
+                                <ui:Button name="btn-fps-unlimited" class="seg-btn seg-btn--fps seg-btn--wide" text="Sınırsız" focusable="true" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="setting-row">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Görüş Mesafesi" />
+                                <ui:Label class="setting-desc" text="Kamera uzak kırpma mesafesi (250 ile 1200 m arası)." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="slider-wrap">
+                                <ui:Slider name="slider-draw-distance" class="setting-slider" low-value="250" high-value="1200" value="800" focusable="true" />
+                                <ui:Label name="val-draw-distance" class="setting-value" text="800 m" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="setting-row">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Çözünürlük Ölçeği" />
+                                <ui:Label class="setting-desc" text="Görüntü işleme çözünürlük çarpanı (%65 ile %100 arası)." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="slider-wrap">
+                                <ui:Slider name="slider-render-scale" class="setting-slider" low-value="0.65" high-value="1.0" value="0.9" focusable="true" />
+                                <ui:Label name="val-render-scale" class="setting-value" text="%90" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="setting-row">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Dinamik Görüş Açısı" />
+                                <ui:Label class="setting-desc" text="Hız arttıkça kamera görüş açısını kademeli genişletir." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="toggle-wrap">
+                                <ui:Toggle name="toggle-dynamic-fov" class="setting-toggle" value="true" focusable="true" />
+                                <ui:Label name="val-dynamic-fov" class="toggle-state-label" text="Açık" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="setting-row">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Hareket Bulanıklığı" />
+                                <ui:Label class="setting-desc" text="Yüksek hızda çevresel hareket bulanıklığı efekti." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="toggle-wrap">
+                                <ui:Toggle name="toggle-motion-blur" class="setting-toggle" focusable="true" />
+                                <ui:Label name="val-motion-blur" class="toggle-state-label" text="Açık" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="setting-row setting-row--last">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Tam Ekran" />
+                                <ui:Label class="setting-desc" text="Oyunu tam ekran pencere modunda çalıştırır." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="toggle-wrap">
+                                <ui:Toggle name="toggle-fullscreen" class="setting-toggle" focusable="true" />
+                                <ui:Label name="val-fullscreen" class="toggle-state-label" text="Açık" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Audio Tab -->
+                    <ui:VisualElement name="pane-audio" class="settings-pane menu-hidden">
+                        <ui:VisualElement class="setting-row">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Ana Ses" />
+                                <ui:Label class="setting-desc" text="Tüm oyun seslerinin genel çıkış seviyesi." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="slider-wrap">
+                                <ui:Slider name="slider-master-vol" class="setting-slider" low-value="0" high-value="1" value="0.85" focusable="true" />
+                                <ui:Label name="val-master-vol" class="setting-value" text="%85" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="setting-row">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Müzik" />
+                                <ui:Label class="setting-desc" text="Menü ve tırmanış müziği seviyesi." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="slider-wrap">
+                                <ui:Slider name="slider-music-vol" class="setting-slider" low-value="0" high-value="1" value="0.55" focusable="true" />
+                                <ui:Label name="val-music-vol" class="setting-value" text="%55" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="setting-row setting-row--last">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Efektler" />
+                                <ui:Label class="setting-desc" text="Motor, lastik, rüzgar ve arayüz sesleri." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="slider-wrap">
+                                <ui:Slider name="slider-sfx-vol" class="setting-slider" low-value="0" high-value="1" value="0.9" focusable="true" />
+                                <ui:Label name="val-sfx-vol" class="setting-value" text="%90" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Controls Tab -->
+                    <ui:VisualElement name="pane-controls" class="settings-pane menu-hidden">
+                        <ui:VisualElement class="setting-row">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Direksiyon Hassasiyeti" />
+                                <ui:Label class="setting-desc" text="Klavye ve oyun kolu dönüş tepkisini ayarlar." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="slider-wrap">
+                                <ui:Slider name="slider-steer-sens" class="setting-slider" low-value="0.5" high-value="1.8" value="1.0" focusable="true" />
+                                <ui:Label name="val-steer-sens" class="setting-value" text="1.00" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="setting-row">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Oyun Kolu Ölü Bölge" />
+                                <ui:Label class="setting-desc" text="Analog çubuk merkezindeki tepkisiz aralık." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="slider-wrap">
+                                <ui:Slider name="slider-deadzone" class="setting-slider" low-value="0.02" high-value="0.35" value="0.1" focusable="true" />
+                                <ui:Label name="val-deadzone" class="setting-value" text="0.10" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="setting-row">
+                            <ui:VisualElement class="setting-meta">
+                                <ui:Label class="setting-label" text="Otomatik Far" />
+                                <ui:Label class="setting-desc" text="Tünelde, gece ve yoğun karda farları otomatik açar." />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="toggle-wrap">
+                                <ui:Toggle name="toggle-auto-headlights" class="setting-toggle" focusable="true" />
+                                <ui:Label name="val-auto-headlights" class="toggle-state-label" text="Açık" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="section-divider" />
+                        <ui:Label class="section-label" text="TUŞ REHBERİ" />
+                        <ui:VisualElement class="keybind-grid">
+                            <ui:VisualElement class="keybind-col">
+                                <ui:VisualElement class="keybind-item">
+                                    <ui:Label class="key-cap" text="W / S" />
+                                    <ui:Label class="key-desc" text="Gaz, fren ve geri vites" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="keybind-item">
+                                    <ui:Label class="key-cap" text="A / D" />
+                                    <ui:Label class="key-desc" text="Direksiyon" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="keybind-item">
+                                    <ui:Label class="key-cap" text="Boşluk" />
+                                    <ui:Label class="key-desc" text="El freni" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="keybind-item">
+                                    <ui:Label class="key-cap" text="R" />
+                                    <ui:Label class="key-desc" text="Yola geri dön" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="keybind-col">
+                                <ui:VisualElement class="keybind-item">
+                                    <ui:Label class="key-cap" text="C" />
+                                    <ui:Label class="key-desc" text="Kamera açısı değiştir" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="keybind-item">
+                                    <ui:Label class="key-cap" text="L" />
+                                    <ui:Label class="key-desc" text="Farları aç veya kapat" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="keybind-item">
+                                    <ui:Label class="key-cap" text="ESC" />
+                                    <ui:Label class="key-desc" text="Oyunu duraklat" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="keybind-item">
+                                    <ui:Label class="key-cap" text="Gamepad" />
+                                    <ui:Label class="key-desc" text="Sol çubuk, RT gaz, LT fren" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+
+                <ui:VisualElement class="settings-footer">
+                    <ui:Button name="btn-settings-reset" class="btn btn--secondary btn--footer-secondary" text="Varsayılanlara Dön" focusable="true" />
+                    <ui:Button name="btn-settings-back" class="btn btn--primary btn--footer-primary" text="Geri" focusable="true" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 4. Pause Menu: Bold centered 520px motorsport overlay -->
+        <ui:VisualElement name="screen-pause" class="menu-screen menu-screen--center menu-scrim menu-hidden">
+            <ui:VisualElement class="pause-panel">
+                <ui:Label class="panel-title panel-title--pause" text="DURAKLATILDI" />
+                <ui:Label name="pause-zone-text" class="pause-zone-label" text="Bölge: Otoban" />
+
+                <ui:VisualElement class="pause-actions">
+                    <ui:Button name="btn-pause-resume" class="btn btn--primary btn--hero" text="Devam Et" focusable="true" />
+                    <ui:Button name="btn-pause-restart" class="btn btn--secondary btn--menu" text="Yeniden Başlat" focusable="true" />
+                    <ui:Button name="btn-pause-vehicles" class="btn btn--secondary btn--menu" text="Araç Seç" focusable="true" />
+                    <ui:Button name="btn-pause-settings" class="btn btn--secondary btn--menu" text="Ayarlar" focusable="true" />
+                    <ui:Button name="btn-pause-menu" class="btn btn--secondary btn--menu pause-menu-btn" text="Ana Menü" focusable="true" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 5. Summit Celebration Screen: Dramatic 720px finish card with real session telemetry -->
+        <ui:VisualElement name="screen-finished" class="menu-screen menu-screen--center menu-scrim menu-hidden">
+            <ui:VisualElement class="finish-panel">
+                <ui:VisualElement class="apex-stripe-bar apex-stripe-bar--wide" picking-mode="Ignore">
+                    <ui:VisualElement class="apex-stripe apex-stripe--accent" picking-mode="Ignore" />
+                    <ui:VisualElement class="apex-stripe apex-stripe--light" picking-mode="Ignore" />
+                    <ui:VisualElement class="apex-stripe apex-stripe--accent" picking-mode="Ignore" />
+                    <ui:VisualElement class="apex-stripe apex-stripe--light" picking-mode="Ignore" />
+                    <ui:VisualElement class="apex-stripe apex-stripe--accent" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="finish-heading-row">
+                    <ui:VisualElement class="finish-crest" picking-mode="Ignore">
+                        <ui:VisualElement class="menu-icon menu-icon-summit" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="finish-heading-text" picking-mode="Ignore">
+                        <ui:Label class="finish-title" text="ZİRVEYE ULAŞTIN" />
+                        <ui:Label class="finish-subtitle" text="Tırmanış tamamlandı. Oturum verileri aşağıda yer alır." />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="finish-stats">
+                    <ui:VisualElement class="finish-stat-row finish-stat-row--hero">
+                        <ui:Label class="finish-stat-label finish-stat-label--hero" text="Toplam Süre" />
+                        <ui:Label name="finish-time" class="finish-stat-value finish-stat-value--accent" text="00:00.0" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="finish-stat-row">
+                        <ui:Label class="finish-stat-label" text="Mesafe" />
+                        <ui:Label name="finish-distance" class="finish-stat-value" text="0.00 km" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="finish-stat-row">
+                        <ui:Label class="finish-stat-label" text="Ortalama Hız" />
+                        <ui:Label name="finish-avgspeed" class="finish-stat-value" text="0 km/s" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="finish-stat-row">
+                        <ui:Label class="finish-stat-label" text="Çarpışma" />
+                        <ui:Label name="finish-collisions" class="finish-stat-value" text="0" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="finish-stat-row finish-stat-row--last">
+                        <ui:Label class="finish-stat-label" text="Araç" />
+                        <ui:Label name="finish-vehicle" class="finish-stat-value finish-stat-value--vehicle" text="Alpin GT" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="finish-actions">
+                    <ui:Button name="btn-finish-retry" class="btn btn--primary finish-retry-btn" text="Tekrar Sür" focusable="true" />
+                    <ui:Button name="btn-finish-vehicle" class="btn btn--secondary finish-sec-btn" text="Araç Değiştir" focusable="true" />
+                    <ui:Button name="btn-finish-menu" class="btn btn--secondary finish-sec-btn" text="Ana Menü" focusable="true" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

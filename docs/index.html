@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zirveye Doğru | Tarayıcıda Oyna</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <style>
+      :root {
+        --color-asphalt-base: #121820;
+        --color-surface: #1c2530;
+        --color-surface-hover: #2a3644;
+        --color-divider: #2f3d4c;
+        --color-border-strong: #60758b;
+        --color-snow-primary: #f4f6f8;
+        --color-mist-secondary: #c2cdd8;
+        --color-slate-muted: #9bb0c4;
+        --color-apex-accent: #f26a30;
+        --color-apex-hover: #ff7c44;
+        --color-apex-text: #ff8547;
+        --color-danger-bg: #b8282b;
+        --color-warn-bg: #4b3d12;
+        --color-warn-border: #f0c23a;
+        --radius-xs: 2px;
+        --radius-sm: 4px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: var(--color-asphalt-base);
+        color: var(--color-snow-primary);
+        font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+
+      .page-shell {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 20px;
+        background-color: var(--color-surface);
+        border-bottom: 1px solid var(--color-divider);
+        flex-shrink: 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .apex-mark {
+        display: flex;
+        gap: 3px;
+        flex-shrink: 0;
+      }
+
+      .apex-mark span {
+        display: block;
+        width: 12px;
+        height: 5px;
+        transform: skewX(-45deg);
+      }
+
+      .apex-mark .seg-accent {
+        background-color: var(--color-apex-accent);
+      }
+
+      .apex-mark .seg-snow {
+        background-color: var(--color-snow-primary);
+      }
+
+      .brand-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: var(--color-snow-primary);
+        white-space: nowrap;
+      }
+
+      .brand-sub {
+        font-size: 14px;
+        color: var(--color-mist-secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .btn-fullscreen {
+        appearance: none;
+        padding: 8px 16px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-asphalt-base);
+        background-color: var(--color-apex-accent);
+        border: 1px solid var(--color-apex-accent);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: background-color 140ms ease, transform 90ms ease;
+      }
+
+      .btn-fullscreen:hover {
+        background-color: var(--color-apex-hover);
+      }
+
+      .btn-fullscreen:active {
+        transform: translateY(1px);
+      }
+
+      .btn-fullscreen:focus-visible {
+        outline: 2px solid var(--color-apex-text);
+        outline-offset: 2px;
+      }
+
+      .stage {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #0b0f14;
+      }
+
+      #unity-fullscreen-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #0b0f14;
+      }
+
+      #unity-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        outline: none;
+        background-color: var(--color-asphalt-base);
+      }
+
+      #unity-loading-container {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-asphalt-base);
+        z-index: 10;
+      }
+
+      .loading-card {
+        width: min(440px, 88%);
+        padding: 24px;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-sm);
+      }
+
+      .loading-title {
+        margin: 0 0 6px;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--color-snow-primary);
+      }
+
+      .loading-desc {
+        margin: 0 0 20px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--color-mist-secondary);
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 8px;
+        background-color: var(--color-asphalt-base);
+        border: 1px solid var(--color-divider);
+        border-radius: 0;
+        overflow: hidden;
+      }
+
+      #unity-progress-bar-full {
+        width: 0%;
+        height: 100%;
+        background-color: var(--color-apex-accent);
+        transition: width 120ms linear;
+      }
+
+      .loading-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+        font-size: 14px;
+        color: var(--color-slate-muted);
+      }
+
+      #unity-warning {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: none;
+        max-width: min(760px, 92%);
+        z-index: 20;
+      }
+
+      .banner-msg {
+        margin-bottom: 6px;
+        padding: 10px 14px;
+        font-size: 14px;
+        border-radius: var(--radius-xs);
+        color: var(--color-snow-primary);
+      }
+
+      .banner-error {
+        background-color: var(--color-danger-bg);
+        border: 1px solid #ff6b6e;
+      }
+
+      .banner-warning {
+        background-color: var(--color-warn-bg);
+        border: 1px solid var(--color-warn-border);
+      }
+
+      .controls-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 8px 16px;
+        background-color: var(--color-surface);
+        border-top: 1px solid var(--color-divider);
+        font-size: 14px;
+        color: var(--color-mist-secondary);
+        flex-shrink: 0;
+      }
+
+      .key-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      kbd {
+        display: inline-block;
+        padding: 2px 6px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-snow-primary);
+        background-color: var(--color-asphalt-base);
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-xs);
+      }
+
+      @media (max-width: 720px) {
+        .brand-sub {
+          display: none;
+        }
+        .topbar {
+          padding: 8px 12px;
+        }
+        .controls-bar {
+          gap: 10px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="apex-mark" aria-hidden="true">
+            <span class="seg-accent"></span>
+            <span class="seg-snow"></span>
+            <span class="seg-accent"></span>
+          </div>
+          <h1 class="brand-title">Zirveye Doğru</h1>
+          <span class="brand-sub">Şehir otobanından karlı dağ zirvesine tırmanış.</span>
+        </div>
+        <div class="actions">
+          <button type="button" id="unity-fullscreen-button" class="btn-fullscreen" disabled>
+            Tam Ekran
+          </button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div id="unity-fullscreen-container">
+          <canvas id="unity-canvas" tabindex="-1"></canvas>
+          <div id="unity-loading-container" role="status" aria-live="polite">
+            <div class="loading-card">
+              <div class="apex-mark" aria-hidden="true" style="margin-bottom: 14px;">
+                <span class="seg-accent"></span>
+                <span class="seg-accent"></span>
+                <span class="seg-snow"></span>
+              </div>
+              <h2 class="loading-title">Zirveye Doğru</h2>
+              <p class="loading-desc">
+                Oyun dosyaları yükleniyor. İlk açılışta birkaç saniye sürebilir, sonrasında tarayıcı önbelleğine alınır.
+              </p>
+              <div class="progress-track">
+                <div id="unity-progress-bar-full"></div>
+              </div>
+              <div class="loading-meta">
+                <span id="loading-label">Başlatılıyor...</span>
+                <span id="loading-percent">0%</span>
+              </div>
+            </div>
+          </div>
+          <div id="unity-warning"></div>
+        </div>
+      </main>
+
+      <footer class="controls-bar" aria-label="Kontroller">
+        <span class="key-item"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Sürüş</span>
+        <span class="key-item"><kbd>Boşluk</kbd> El freni</span>
+        <span class="key-item"><kbd>C</kbd> Kamera</span>
+        <span class="key-item"><kbd>L</kbd> Far</span>
+        <span class="key-item"><kbd>ESC</kbd> Duraklat</span>
+      </footer>
+    </div>
+
+    <script>
+      const canvas = document.querySelector("#unity-canvas");
+      const loadingContainer = document.querySelector("#unity-loading-container");
+      const progressBarFull = document.querySelector("#unity-progress-bar-full");
+      const loadingLabel = document.querySelector("#loading-label");
+      const loadingPercent = document.querySelector("#loading-percent");
+      const fullscreenButton = document.querySelector("#unity-fullscreen-button");
+
+      function unityShowBanner(msg, type) {
+        const warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+        }
+        const div = document.createElement("div");
+        div.className = "banner-msg " + (type === "error" ? "banner-error" : "banner-warning");
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type !== "error") {
+          setTimeout(function () {
+            if (div.parentNode === warningBanner) {
+              warningBanner.removeChild(div);
+            }
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      const buildUrl = "Build";
+      const loaderUrl = buildUrl + "/docs.loader.js";
+      const config = {
+        arguments: [],
+        dataUrl: buildUrl + "/docs.data.unityweb",
+        frameworkUrl: buildUrl + "/docs.framework.js.unityweb",
+        codeUrl: buildUrl + "/docs.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        fullscreenElementID: "unity-fullscreen-container",
+        companyName: "ZirveStudios",
+        productName: "Zirveye Dogru",
+        productVersion: "0.1.0",
+        showBanner: unityShowBanner
+      };
+
+      const script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          const pct = Math.min(100, Math.round(progress * 100));
+          progressBarFull.style.width = pct + "%";
+          loadingPercent.textContent = pct + "%";
+          if (progress < 0.7) {
+            loadingLabel.textContent = "Dosyalar indiriliyor...";
+          } else if (progress < 0.99) {
+            loadingLabel.textContent = "Sahne hazırlanıyor...";
+          } else {
+            loadingLabel.textContent = "Açılıyor...";
+          }
+        })
+          .then((unityInstance) => {
+            loadingContainer.style.display = "none";
+            fullscreenButton.disabled = false;
+            fullscreenButton.onclick = () => {
+              unityInstance.SetFullscreen(1);
+            };
+          })
+          .catch((message) => {
+            loadingLabel.textContent = "Yükleme başarısız oldu.";
+            unityShowBanner("Oyun başlatılamadı: " + message, "error");
+          });
+      };
+      script.onerror = () => {
+        loadingLabel.textContent = "Yükleme dosyası bulunamadı.";
+        unityShowBanner("docs.loader.js yüklenemedi. Sayfayı yenileyip tekrar deneyin.", "error");
+      };
+
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

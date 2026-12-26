@@ -1,0 +1,114 @@
+/* Zirveye Doğru design tokens: bold Alpine Grand Tour motorsport system.
+ * Reference resolution is 1920x1080 (PanelSettings ScaleWithScreenSize, match 0.5).
+ * At 1280x720 (0.667x scale), the 18px floor stays >= 12px for crisp legibility.
+ * Contrast ratios verified with antislop-human/contrast-check.py (WCAG AA >= 4.5:1 text, >= 3:1 edges).
+ */
+
+:root {
+    /* Core Slate Surfaces */
+    --color-asphalt-base: #0F1722;
+    --color-asphalt-hud: rgba(15, 23, 34, 0.90);
+    --color-asphalt-scrim: rgba(9, 14, 21, 0.78);
+    --color-surface: #182332;
+    --color-surface-elevated: #1E2C3E;
+    --color-surface-hover: #243447;
+    --color-surface-pressed: #121C29;
+
+    /* Structural Dividers & High-Contrast Edges (>= 3:1 non-text) */
+    --color-divider: #354960;
+    --color-border-subtle: #566E87;
+    --color-border-strong: #6C849D;
+    --color-border-surface: #7F9AB5;
+
+    /* Typography Ink Hierarchy (>= 4.5:1 on base, surface, hover, and HUD-over-snow) */
+    --color-snow-primary: #F6F8FA;
+    --color-mist-secondary: #D2DCE6;
+    --color-slate-muted: #A9BDCE;
+
+    /* Single Primary Motorsport Accent: Amber-Vermilion (dark ink #0F1722 >= 6.30:1) */
+    --color-apex-accent: #FF6A2B;
+    --color-apex-hover: #FF824A;
+    --color-apex-pressed: #E0551A;
+    --color-apex-text: #FF9259;
+    --color-apex-soft: rgba(255, 106, 43, 0.18);
+    --color-focus-ring: #FF9259;
+
+    /* Secondary Alpine Emerald (highway signage & confirmation) */
+    --color-alpine-green: #20B486;
+    --color-alpine-green-deep: #157A5B;
+    --color-alpine-ok: #55D4A8;
+    --color-alpine-ok-soft: rgba(85, 212, 168, 0.16);
+
+    /* Semantic Status Colors */
+    --color-ice-warn: #F7CA42;
+    --color-ice-warn-soft: rgba(247, 202, 66, 0.16);
+    --color-danger: #FF4D54;
+    --color-danger-text: #FF757B;
+    --color-danger-bg: #B82229;
+    --color-danger-hover: #D12A32;
+    --color-danger-pressed: #961A20;
+    --color-danger-soft: rgba(255, 77, 84, 0.18);
+
+    /* Disabled Controls (legible >= 6.23:1 text, >= 3.32:1 border) */
+    --color-disabled-bg: #141E2B;
+    --color-disabled-fg: #8BA0B5;
+    --color-disabled-border: #5A7188;
+
+    /* Font Families (Barlow Condensed display/telemetry + IBM Plex Sans body/UI) */
+    --font-display-bold: url("project://database/Assets/UI/Fonts/BarlowCondensed-Bold.ttf");
+    --font-display-semibold: url("project://database/Assets/UI/Fonts/BarlowCondensed-SemiBold.ttf");
+    --font-body-regular: url("project://database/Assets/UI/Fonts/IBMPlexSans-Static-Regular.ttf");
+    --font-body-medium: url("project://database/Assets/UI/Fonts/IBMPlexSans-Static-Medium.ttf");
+    --font-body-semibold: url("project://database/Assets/UI/Fonts/IBMPlexSans-Static-SemiBold.ttf");
+
+    /* Type Scale in px (1920x1080 ref; 18px floor = 12px at 1280x720) */
+    --font-caption: 18px;
+    --font-body: 21px;
+    --font-label: 24px;
+    --font-button: 24px;
+    --font-stat: 32px;
+    --font-timer: 34px;
+    --font-heading: 38px;
+    --font-gear: 42px;
+    --font-display: 76px;
+    --font-speed: 96px;
+
+    /* Sharp Motorsport Radii */
+    --radius-none: 0px;
+    --radius-xs: 3px;
+    --radius-sm: 5px;
+
+    /* Border Width Scale */
+    --border-thin: 1px;
+    --border-strong: 2px;
+    --border-accent: 3px;
+    --border-stripe: 4px;
+
+    /* Semantic Spacing Scale */
+    --space-xs: 6px;
+    --space-sm: 10px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 44px;
+
+    /* Legacy Numeric Spacing Aliases (preserved for HUD.uss & Menus.uss compatibility) */
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --safe-margin: 32px;
+
+    /* Control Heights */
+    --control-height-sm: 44px;
+    --control-height-md: 54px;
+    --control-height-lg: 64px;
+
+    /* Motion Durations (MOTION 1: crisp functional transitions) */
+    --motion-press: 90ms;
+    --motion-hover: 140ms;
+    --motion-panel: 200ms;
+    --motion-toast: 220ms;
+}

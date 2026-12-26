@@ -1,0 +1,68 @@
+@import url("unity-theme://default");
+@import url("DesignTokens.uss");
+
+/* Global theme baseline for Alpine Grand Tour UI legibility at 1920x1080 (scales to 1280x720). */
+:root {
+    -unity-font: var(--font-body-regular);
+    font-size: var(--font-body);
+    color: var(--color-snow-primary);
+}
+
+.unity-text-element {
+    -unity-font: var(--font-body-regular);
+    font-size: var(--font-body);
+    color: var(--color-snow-primary);
+}
+
+.unity-label {
+    margin: 0;
+    padding: 0;
+    color: var(--color-snow-primary);
+}
+
+.unity-button {
+    -unity-font: var(--font-display-semibold);
+    font-size: var(--font-button);
+    color: var(--color-snow-primary);
+    background-color: var(--color-surface);
+    border-width: var(--border-thin);
+    border-color: var(--color-border-surface);
+    border-radius: var(--radius-sm);
+}
+
+.unity-button:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-snow-primary);
+}
+
+.unity-button:active {
+    background-color: var(--color-surface-pressed);
+    border-color: var(--color-apex-accent);
+}
+
+.unity-button:focus {
+    border-width: var(--border-strong);
+    border-color: var(--color-focus-ring);
+}
+
+.unity-button:disabled {
+    background-color: var(--color-disabled-bg);
+    border-color: var(--color-disabled-border);
+    color: var(--color-disabled-fg);
+}
+
+.unity-scroller--vertical {
+    width: 10px;
+}
+
+.unity-scroller--vertical .unity-base-slider__tracker {
+    background-color: var(--color-asphalt-base);
+    border-width: 0;
+}
+
+.unity-scroller--vertical .unity-base-slider__dragger {
+    background-color: var(--color-border-strong);
+    border-width: 0;
+    border-radius: var(--radius-xs);
+    width: 8px;
+}

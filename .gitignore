@@ -1,0 +1,38 @@
+# Unity generated
+My project/Library/
+My project/Temp/
+My project/Obj/
+My project/Build/
+My project/Builds/
+My project/Logs/
+My project/UserSettings/
+My project/MemoryCaptures/
+My project/Recordings/
+My project/*.csproj
+My project/*.sln
+My project/*.slnx
+My project/*.user
+My project/*.pidb
+My project/*.booproj
+My project/*.svd
+My project/*.pdb
+My project/*.mdb
+My project/*.opendb
+My project/*.VC.db
+My project/.vs/
+My project/.vsconfig
+My project/.utmp/
+My project/AgentScripts/
+
+# Desktop executable build (exceeds GitHub 100MB file size limit; web build is in docs/Build/)
+/Build/
+My project/Data/
+__pycache__/
+*.pyc
+
+# Scratch and temp screenshots
+Screenshots/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
